@@ -2,7 +2,7 @@
 
 Ứng dụng desktop WinForms nhỏ, đổi kích thước được, chạy bằng tài khoản Windows thường. Chỉ đọc Mobile API hiện có; **không sửa backend/Android, không cài service, không cần admin hay dịch vụ trả phí**.
 
-**Trạng thái:** đã viết source và hook kiểm thử; đã parse XML project/manifest, kiểm tra whitespace source và chỉ có hai endpoint mobile literal. **Chưa build/chạy trên Windows, chưa nghiệm thu UI hay phát hành**. Phần kiểm thử native Windows/DPAPI và build SDK 10.0.404 do người kiểm thử chạy riêng. Không coi kiểm tra source là kết quả chạy thật.
+**Trạng thái:** preview đã build native trên B bằng SDK10.0.404, 13 nhóm self-test và14 kiểm tra ghép nối/HTTP/UI/DPAPI/tray/persistence/thu hồi thực PASS. Đã ghép thiết bị riêng trên B và để EXE chạy; xem [ACCEPTANCE.md](ACCEPTANCE.md) về bằng chứng và giới hạn. Chưa phải installer/release stable có Authenticode; sleep/reboot, nhiều màn hình/DPI và nhiều VPS còn chưa nghiệm thu. Trên B không cần tải/cài lại: mở `D:\Tools\VpsControlWidget-Preview\VpsControlWidget.exe`. Máy khác tải ZIP trong `artifacts/`, giải nén đủ các file, cần .NET Desktop Runtime10 x64 và ghép nối riêng; DPAPI không chuyển pairing giữa máy/tài khoản.
 
 ## Build trên Windows có SDK .NET 10
 

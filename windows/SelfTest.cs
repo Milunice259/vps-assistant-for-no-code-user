@@ -159,13 +159,26 @@ internal static class SelfTest
                 }
                 finally { CryptographicOperations.ZeroMemory(plain); }
             });
+            Check("refresh-normalization-backward-compatible", () =>
+            {
+                Assert(new Settings().RefreshSeconds == 60);
+                foreach (int interval in new[] { 15, 30, 60, 180, 300 })
+                {
+                    var settings = new Settings { RefreshSeconds = interval }; settings.Normalize();
+                    Assert(settings.RefreshSeconds == interval);
+                    Assert(JsonSerializer.Deserialize<Settings>(JsonSerializer.Serialize(settings))!.RefreshSeconds == interval);
+                }
+                foreach (int invalid in new[] { 0, -1, 1, 10, 59, 301, int.MaxValue })
+                { var settings = new Settings { RefreshSeconds = invalid }; settings.Normalize(); Assert(settings.RefreshSeconds == 60); }
+                Assert(JsonSerializer.Deserialize<Settings>("{\"Dark\":false}")!.RefreshSeconds == 60);
+            });
             Check("native-settings-dialog-cancel", () =>
             {
                 using var dialog = new SettingsDialog(new Settings(), []);
                 dialog.Shown += (_, _) => dialog.BeginInvoke(() =>
                 {
-                    var cancel = dialog.Controls.Cast<Control>().SelectMany(c => c.Controls.Cast<Control>())
-                        .SelectMany(c => c.Controls.Cast<Control>()).OfType<Button>().Single(b => b.Text == "Hủy");
+                    IEnumerable<Control> Descendants(Control c) => c.Controls.Cast<Control>().SelectMany(x => new[] { x }.Concat(Descendants(x)));
+                    var cancel = Descendants(dialog).OfType<Button>().Single(b => b.Text == "Hủy");
                     cancel.PerformClick();
                 });
                 Assert(dialog.ShowDialog() == DialogResult.Cancel && !dialog.Visible);

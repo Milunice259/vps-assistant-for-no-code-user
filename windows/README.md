@@ -27,12 +27,12 @@ Không có updater/download/installer V1. Chỉ thay output khi ứng dụng đ�
 1. Trong web panel, vào **Settings → Mobile Devices**, chọn phạm vi VPS rồi tạo mã một lần (5 phút).
 2. Mở widget, nhập **HTTPS origin** của panel, ví dụ `https://panel.example.com` hoặc `https://[2001:db8::1]:8443`. Không nhập đường dẫn, tài khoản, query hay fragment. IDN được chuyển sang ASCII; dấu `/` cuối được chấp nhận. TLS dùng trust store hệ điều hành; không có bỏ qua kiểm tra certificate.
 3. Dán nguyên dạng mã `mp1_…`, chọn **Ghép nối**. Mã là ô che ký tự và được xóa ngay khi bắt đầu yêu cầu; không hiện token, không in request/exception nhạy cảm.
-4. **Cài đặt** chọn một/nhiều VPS hoặc tất cả VPS được phép. Chọn sáng/tối, xanh lá/tím/xanh biển, độ pha nền 0–40%, luôn ở trên cùng. Chọn VPS chỉ lọc hiển thị, không mở rộng quyền Mobile API.
+4. **Cài đặt** chọn một/nhiều VPS hoặc tất cả VPS được phép. Chọn sáng/tối, xanh lá/tím/xanh biển, độ đục toàn cửa sổ70–100%, luôn ở trên cùng và refresh15/30/60 giây hoặc3/5 phút. Chọn VPS chỉ lọc hiển thị, không mở rộng quyền Mobile API.
 5. **Thu khay** hoặc minimize để ẩn; khay vẫn cập nhật khi máy thức. Nhấp đúp icon để mở lại. Nút X hoặc **Thoát** trong menu khay đóng hẳn và hủy yêu cầu đang chạy.
 6. **Mở cùng Windows** mặc định tắt; nếu bật, chỉ ghi `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\VpsControlWidget` trỏ vào apphost `.exe`. Không dùng scheduled task/service. Tắt tùy chọn trước khi xóa/chuyển thư mục ứng dụng.
-7. **Ngắt kết nối** xóa ghép nối trên máy này; không thu hồi thiết bị trên panel. Muốn thu hồi token ở server, dùng Mobile Devices trên panel. Widget không gọi API quản trị/thu hồi.
+7. Nhấp phải widget hoặc biểu tượng khay → **Ngắt kết nối** xóa ghép nối trên máy này; không thu hồi thiết bị trên panel. Muốn thu hồi token ở server, dùng Mobile Devices trên panel. Widget không gọi API quản trị/thu hồi.
 
-**Độ trong suốt:** V1 chỉ pha màu nền được vẽ (0–40%), **không xuyên thấu desktop, không giảm opacity toàn cửa sổ**. Chữ và điều khiển luôn đục để dễ đọc. Muốn nền thực sự translucent cần nghiệm thu riêng Win32 compositor/accessibility; hiện không quảng cáo tính năng đó.
+**Giao diện:** cửa sổ không thanh tiêu đề; kéo vùng trống đầu để di chuyển, kéo cạnh/góc để resize. Windows11 có thể bo góc bằng DWM; Windows cũ có thể giữ góc vuông. Độ đục70–100% áp dụng toàn cửa sổ, kể cả chữ, không phải acrylic/mica hay lớp wallpaper. Mặc định100% để dễ đọc; ghép nối/cấu hình cũ được giữ.
 
 ## Ý nghĩa số liệu
 
@@ -40,7 +40,7 @@ Không có updater/download/installer V1. Chỉ thay output khi ứng dụng đ�
 - CPU/RAM/ổ đĩa `null` là **— (chưa rõ)**, không phải 0%. Giá trị 0 thật được giữ nguyên. Chỉ hiển thị số khi trạng thái còn `online`; trạng thái khác luôn ẩn số.
 - Ngưỡng cũ: `max(180000, (intervalSeconds + 125) * 1000)` mili giây, dấu so sánh `>` như backend. Worker tắt/mất kết nối, dữ liệu quá hạn hoặc đồng hồ máy lùi quá 60 giây so với generatedAt làm dữ liệu cũ; disabled vẫn disabled, không có observedAt thì unknown. Không tự nâng state stale/offline thành online.
 - Có thời điểm quan sát từng VPS. Danh sách owner-draw có các thanh CPU/RAM/disk và chuỗi accessible đầy đủ qua `ToString`, dùng phím mũi tên đọc từng hàng. Không chỉ dựa vào màu.
-- Timer WinForms **60 giây**, một yêu cầu tại một thời điểm, timeout toàn yêu cầu **15 giây** gồm đọc body. Không retry dồn, không chạy service, không đánh thức máy. Sau sleep lịch có thể trễ; không bù hàng loạt.
+- Timer WinForms chọn **15/30/60 giây hoặc180/300 giây**, mặc định60 giây, một yêu cầu tại một thời điểm, timeout toàn yêu cầu **15 giây** gồm đọc body. Không retry dồn, không chạy service, không đánh thức máy. Sau sleep lịch có thể trễ; không bù hàng loạt.
 - `ponytail:` snapshot/cache chỉ ở RAM, không giữ lịch sử/biểu đồ thời gian hay số cũ 24 giờ kiểu Android. Khởi động lại phải lấy snapshot mới; tránh ghi dữ liệu giám sát nhạy cảm ra đĩa. V1 dùng thanh hiện tại, không dựng lịch sử giả.
 
 ## Ranh giới bảo mật / lưu trữ

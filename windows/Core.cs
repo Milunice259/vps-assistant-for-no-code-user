@@ -311,7 +311,8 @@ internal sealed class Settings
     public Settings() { } // System.Text.Json uses a public constructor, even for an internal type.
     public bool Dark { get; set; } = true;
     public int Palette { get; set; }
-    public int Blend { get; set; } = 20;
+    public int Blend { get; set; } = 0;
+    public int RefreshSeconds { get; set; } = 60;
     public bool Topmost { get; set; }
     public string[] Selected { get; set; } = [];
     public bool SelectAll { get; set; } = true;
@@ -322,6 +323,7 @@ internal sealed class Settings
     internal void Normalize()
     {
         Palette = Math.Clamp(Palette, 0, 2); Blend = Math.Clamp(Blend, 0, 40);
+        if (RefreshSeconds is not (15 or 30 or 60 or 180 or 300)) RefreshSeconds = 60;
         Selected = (Selected ?? []).Where(s => s is not null && Policy.Id(s)).Distinct().Take(100).ToArray();
         Width = Math.Clamp(Width, 360, 2000); Height = Math.Clamp(Height, 280, 2000);
     }

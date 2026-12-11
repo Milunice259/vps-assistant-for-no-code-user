@@ -1,4 +1,15 @@
-# Windows widget preview — kiểm chứng 2026-12-10
+# Windows widget preview — kiểm chứng
+
+## Redesign borderless — 2026-12-11
+
+- Tham khảo Microsoft Windows Design principles/spacing/DWM; dùng lại WinForms, không thêm package/framework. Widget không titlebar, drag vùng đầu, native resize edges/corners, icon có tooltip/accessible name, card số lớn/bars/status/timestamp, sáng/tối/3 màu và opacity70–100% toàn cửa sổ. DWM bo góc tùy OS; không wallpaper pin.
+- Native publish0warning/error trên B. 14 nhóm selftest PASS bao gồm normalize refresh và backward-compatible JSON. 15 kiểm tra mới trên exact DLL và credential B đã có PASS: native borderless, HTTPS snapshot thật, save/timer15/30/60/180/300, actual15s refresh và hidden30s refresh, native hit-test cạnh trái, opacity85%, Cancel không lưu, tray mở lại, close/reopen giữ refresh/ghép nối, ciphertext DPAPI nguyên byte. Live B cập nhật tại đường dẫn cũ; binary trước giữ riêng, không sửa backend/Android.
+- Ảnh PrintWindow của harness ban đầu bị clip khi resize cùng tick dù child bounds đúng; đã chụp lại sau Update bằng native DrawToBitmap. Review ảnh đầy đủ360×280 đủ header icons,3metric,timestamp/footer; không gọi ảnh lỗi là acceptance. Settings có scroll với nút Save/Cancel cố định; các control refresh được kiểm qua handler thực, chưa tuyên bố mọi đường scroll/UIA đã pass.
+- Snapshot refresh nhanh chỉ đọc API hiện có; không tăng tần suất collector. Khi dữ liệu quá hạn, timer freshness5s đổi stale/hide số mà không network. Refresh không overlap, timeout15s.
+- Gói mới113974bytes SHA256 `77f0dab78fdf0ace37918c34b88ecfba4fd505df930dccf028663b4cc4e395d3`. Thoát app rồi giải nén thay đủ4file tại cùng đường dẫn. Không xóa LocalAppData; không cần pair lại trên cùng user/máy. Vẫn cần DesktopRuntime10, chưa installer/single EXE/update/Authenticode.
+- Giới hạn sleep/reboot/multi-monitor/DPI/multi-VPS và lỗi mạng dài giữ nguyên. Autorun không tự bật, cấu hình đã có được giữ. Opacity ảnh light chụp100% để đọc rõ; runtime85% được assert thực.
+
+## Lịch sử bản đầu — 2026-12-10
 
 ## Kết quả thực chạy trên B
 

@@ -1,5 +1,13 @@
 # Windows widget preview — kiểm chứng
 
+## Settings/theme và viền sau lưu — 2026-12-11
+
+- Bỏ WS_THICKFRAME/caption và dialog-modal opacity transition: apply style sau khi dialog đã dispose; conditional opacity/timer/theme, cache/dispose font. Native resize hit-test giữ nguyên. Không cần minimize để reset frame. Theo Windows/Sáng/Tối,8 màu có swatch; Settings3tab gọn, theme fields đồng nhất. Legacy Dark/config/pairing giữ nguyên.
+- Final native build0warning/error và15nhóm selftest PASS. Paired same-user B so sánh old/new48lần Save,opacity70/85/100%,8palette,theme modes: candidate không có thick-frame style sau mọi save; screenshot sau48save không có viền xám/clipping; readback system theme và native notification PASS; restart HTTPS/pairing nguyên ciphertext. Thử theme chỉ đọc registry+notification, không đổi theme toàn Windows.
+- Đo trong harness cùng máy: save median old167,85ms/new167,96ms (gồm timerdriver150ms);50input probes0,436/0,263ms;120move/repaint CPU281/375ms. Không đủ bằng chứng giảm CPU drag hay tái hiện độ chậm nghiêm trọng của Owner. Sau GC24→48saves: old GDI63→64/private40,7→37,4MB;new70→72/private34,6→32,3MB, không tăng tuyến tính; GC chỉ trong QA không đưa vào app. Không gọi đây là benchmark dài hạn hay hết mọi lag/compositor GPU.
+- ZIP117808bytes SHA256 `4d37a423b9b6f7ee8c36c9f6eb32589501181acca216128aa777c551870e2214`. B cập nhật đường dẫn cũ, không xóa config; máy khác thoát app rồi thay đủ4file. Chưa merge/release stable. Owner cần thử lại lỗi viền/lag trên chính máy đang gặp.
+- QA processes/tasks/build/source/cache/screenshots trên B phải dọn và xác minh trước closeout; giữ app hiện tại+1previous usable và user state. Không backend/proxy changes.
+
 ## Redesign borderless — 2026-12-11
 
 - Tham khảo Microsoft Windows Design principles/spacing/DWM; dùng lại WinForms, không thêm package/framework. Widget không titlebar, drag vùng đầu, native resize edges/corners, icon có tooltip/accessible name, card số lớn/bars/status/timestamp, sáng/tối/3 màu và opacity70–100% toàn cửa sổ. DWM bo góc tùy OS; không wallpaper pin.

@@ -27,7 +27,7 @@ Không có updater/download/installer V1. Chỉ thay output khi ứng dụng đ�
 1. Trong web panel, vào **Settings → Mobile Devices**, chọn phạm vi VPS rồi tạo mã một lần (5 phút).
 2. Mở widget, nhập **HTTPS origin** của panel, ví dụ `https://panel.example.com` hoặc `https://[2001:db8::1]:8443`. Không nhập đường dẫn, tài khoản, query hay fragment. IDN được chuyển sang ASCII; dấu `/` cuối được chấp nhận. TLS dùng trust store hệ điều hành; không có bỏ qua kiểm tra certificate.
 3. Dán nguyên dạng mã `mp1_…`, chọn **Ghép nối**. Mã là ô che ký tự và được xóa ngay khi bắt đầu yêu cầu; không hiện token, không in request/exception nhạy cảm.
-4. **Cài đặt** chọn một/nhiều VPS hoặc tất cả VPS được phép. Chọn sáng/tối, xanh lá/tím/xanh biển, độ đục toàn cửa sổ70–100%, luôn ở trên cùng và refresh15/30/60 giây hoặc3/5 phút. Chọn VPS chỉ lọc hiển thị, không mở rộng quyền Mobile API.
+4. **Cài đặt** chọn một/nhiều VPS hoặc tất cả VPS được phép. Chọn Theo Windows/Sáng/Tối,8 màu nhấn có mẫu màu, độ đục toàn cửa sổ70–100%, luôn ở trên cùng và refresh15/30/60 giây hoặc3/5 phút. Chọn VPS chỉ lọc hiển thị, không mở rộng quyền Mobile API.
 5. **Thu khay** hoặc minimize để ẩn; khay vẫn cập nhật khi máy thức. Nhấp đúp icon để mở lại. Nút X hoặc **Thoát** trong menu khay đóng hẳn và hủy yêu cầu đang chạy.
 6. **Mở cùng Windows** mặc định tắt; nếu bật, chỉ ghi `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\VpsControlWidget` trỏ vào apphost `.exe`. Không dùng scheduled task/service. Tắt tùy chọn trước khi xóa/chuyển thư mục ứng dụng.
 7. Nhấp phải widget hoặc biểu tượng khay → **Ngắt kết nối** xóa ghép nối trên máy này; không thu hồi thiết bị trên panel. Muốn thu hồi token ở server, dùng Mobile Devices trên panel. Widget không gọi API quản trị/thu hồi.

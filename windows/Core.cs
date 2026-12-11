@@ -309,7 +309,11 @@ internal sealed class Store
 internal sealed class Settings
 {
     public Settings() { } // System.Text.Json uses a public constructor, even for an internal type.
-    public bool Dark { get; set; } = true;
+    private bool? legacyDark;
+    private string? themeMode;
+    // An omitted mode migrates old Dark intent; a genuinely new config follows Windows.
+    public bool Dark { get => legacyDark ?? true; set => legacyDark = value; }
+    public string ThemeMode { get => themeMode ?? (legacyDark is bool dark ? dark ? "dark" : "light" : "system"); set => themeMode = value; }
     public int Palette { get; set; }
     public int Blend { get; set; } = 0;
     public int RefreshSeconds { get; set; } = 60;
@@ -322,7 +326,8 @@ internal sealed class Settings
     public int Height { get; set; } = 480;
     internal void Normalize()
     {
-        Palette = Math.Clamp(Palette, 0, 2); Blend = Math.Clamp(Blend, 0, 40);
+        if (ThemeMode is not ("system" or "light" or "dark")) ThemeMode = "system";
+        Palette = Math.Clamp(Palette, 0, 7); Blend = Math.Clamp(Blend, 0, 40);
         if (RefreshSeconds is not (15 or 30 or 60 or 180 or 300)) RefreshSeconds = 60;
         Selected = (Selected ?? []).Where(s => s is not null && Policy.Id(s)).Distinct().Take(100).ToArray();
         Width = Math.Clamp(Width, 360, 2000); Height = Math.Clamp(Height, 280, 2000);

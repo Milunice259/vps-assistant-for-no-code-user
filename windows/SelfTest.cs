@@ -172,6 +172,22 @@ internal static class SelfTest
                 { var settings = new Settings { RefreshSeconds = invalid }; settings.Normalize(); Assert(settings.RefreshSeconds == 60); }
                 Assert(JsonSerializer.Deserialize<Settings>("{\"Dark\":false}")!.RefreshSeconds == 60);
             });
+            Check("theme-migration-and-eight-palettes", () =>
+            {
+                Assert(new Settings().ThemeMode == "system");
+                Assert(JsonSerializer.Deserialize<Settings>("{\"Dark\":true}")!.ThemeMode == "dark");
+                Assert(JsonSerializer.Deserialize<Settings>("{\"Dark\":false}")!.ThemeMode == "light");
+                var invalid = new Settings { ThemeMode = "invalid", Palette = 99 }; invalid.Normalize();
+                Assert(invalid.ThemeMode == "system" && invalid.Palette == 7);
+                foreach (string mode in new[] { "system", "light", "dark" })
+                foreach (int palette in Enumerable.Range(0, 8))
+                {
+                    var saved = JsonSerializer.Deserialize<Settings>(JsonSerializer.Serialize(new Settings { ThemeMode = mode, Palette = palette }))!;
+                    Assert(saved.ThemeMode == mode && saved.Palette == palette);
+                    var theme = Theme.Resolve(mode, palette); Assert(theme.Foreground != theme.Background);
+                }
+                Assert(Theme.PaletteNames.Length == 8);
+            });
             Check("native-settings-dialog-cancel", () =>
             {
                 using var dialog = new SettingsDialog(new Settings(), []);

@@ -1,4 +1,16 @@
-# VPS Control — widget Windows V1
+# VPS Control — widget Windows 1.0.0
+
+## Bản stable một file
+
+Tải asset `VPS-Control-Windows-1.0.0-x64.exe` từ release `windows-v1.0.0`. Chỉ cần một EXE, không DLL/JSON kèm theo, không nhúng runtime. Windows x64 cần **.NET Desktop Runtime 10 x64**; nếu thiếu, apphost Microsoft báo thiếu framework và dẫn đến trang tải chính thức (không tự cài). B đã thử giả lập runtime thiếu bằng DOTNET_ROOT riêng, không thay runtime hệ thống. Có thể cài thủ công tại https://dotnet.microsoft.com/en-us/download/dotnet/10.0 (Desktop Runtime, Windows x64).
+
+Thoát app cũ trước khi thay EXE, giữ cùng tài khoản và `%LOCALAPPDATA%\VpsControlWidget` để giữ pairing/cấu hình. Không gỡ app/xóa data. Có thể giữ tên `VpsControlWidget.exe` và đường dẫn cũ để shortcut/autorun không đổi. Không cần 3 file DLL/deps/runtimeconfig cũ sau khi đã xác nhận bản đơn chạy; không xóa file ứng dụng khác.
+
+Bản này chưa ký Authenticode: Windows/SmartScreen có thể cảnh báo Unknown publisher; không phải installer tự nâng quyền. SHA-256 công khai trong release để đối chiếu. Không dùng khóa Android làm chứng thư ký Windows. Stable packaging không chứng minh mọi phiên bản Windows/DPI/GPU/sleep/reboot đã nghiệm thu.
+
+Build: `powershell -File .\publish.ps1` với SDK .NET10; output phải đúng một EXE. Không bật self-contained, trimming/ReadyToRun/compression để giảm rủi ro và không nhúng runtime. NuGet có thể tải build-tool chính thức lúc publish; không có package runtime bên thứ ba.
+
+## Lịch sử preview (đã thay thế bởi bản một file)
 
 Ứng dụng desktop WinForms nhỏ, đổi kích thước được, chạy bằng tài khoản Windows thường. Chỉ đọc Mobile API hiện có; **không sửa backend/Android, không cài service, không cần admin hay dịch vụ trả phí**.
 

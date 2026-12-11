@@ -1,4 +1,12 @@
-# Windows widget preview — kiểm chứng
+# Windows widget — kiểm chứng
+
+## Stable 1.0.0 single-file framework-dependent
+
+- PublishSingleFile=true,SelfContained=false,win-x64,version1.0.0; không runtime/trim/ReadyToRun/compression, không đổi app logic/config/pairing. Publish native SDK10.0.404 trên B chỉ tạo1EXE271575bytes SHA256 `4ac9ac751ba398ad748df45dc365917efa0d51750c1983323c5a3e1d6c4cb7ab`.
+- Exact standalone EXE15selftest groups PASS trong user desktop; folder chứa đúng1file, thực tế HTTPS/local snapshot UIA+close/reopen, credential ciphertext nguyên byte PASS. Không dùng DLL cũ để chứng minh single-file.
+- Runtime-missing rehearsal: DOTNET_ROOT riêng chứa hostfxr chính thức, không sửa/gỡ runtime hệ thống. Apphost từ chối launch khi không có frameworks; khi có marker NETCore nhưng thiếu Desktop, báo đúng Microsoft.WindowsDesktop.App10.0.0x64 và link Microsoft. GUI bị tắt riêng cho test để đọc stderr; chưa bấm UI tải/cài runtime trên máy thật thiếu .NET.
+- Bản không Authenticode; Unknown publisher/SmartScreen có thể xuất hiện. Không mua chứng thư hay dùng khóa Android sai mục đích. Không tự install runtime, không backend/Traefik thay đổi. Stable packaging không thay các giới hạn DPI/GPU/sleep/reboot/multiserver đang mở.
+
 
 ## Settings cùng ngôn ngữ widget — 2026-12-11
 

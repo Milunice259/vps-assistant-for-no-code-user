@@ -191,6 +191,7 @@ internal static class SelfTest
             Check("native-settings-dialog-cancel", () =>
             {
                 using var dialog = new SettingsDialog(new Settings(), []);
+                Assert(!dialog.ShowInTaskbar);
                 dialog.Shown += (_, _) => dialog.BeginInvoke(() =>
                 {
                     IEnumerable<Control> Descendants(Control c) => c.Controls.Cast<Control>().SelectMany(x => new[] { x }.Concat(Descendants(x)));

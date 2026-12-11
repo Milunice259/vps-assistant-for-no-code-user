@@ -265,6 +265,7 @@ internal sealed class WidgetForm : Form
         this.store = store; settings = store.LoadSettings(); settings.Normalize();
         Text = "VPS Control · Desktop"; Icon = SystemIcons.Application;
         Font = uiFont; AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi;
+        ShowInTaskbar = false; // Desktop widget is owned by its tray icon, not the taskbar.
         FormBorderStyle = FormBorderStyle.None; Padding = new Padding(8);
         DoubleBuffered = true; KeyPreview = true;
         AccessibleName = "VPS Control · Widget máy chủ";

@@ -89,6 +89,7 @@ internal sealed class SettingsDialog : Form
         mode = settings.ThemeMode; palette = settings.Palette; blend = settings.Blend; refresh = settings.RefreshSeconds;
         Text = "Cài đặt widget"; AccessibleName = "Cài đặt VPS Control";
         Font = uiFont; AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi;
+        ShowInTaskbar = false;
         FormBorderStyle = FormBorderStyle.None; ClientSize = new Size(440, 520); Padding = new Padding(20);
         StartPosition = FormStartPosition.CenterParent; KeyPreview = true;
         var header = new Panel { Dock = DockStyle.Top, Height = 54 };

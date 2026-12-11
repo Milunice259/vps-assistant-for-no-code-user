@@ -2,7 +2,7 @@
 
 ## Bản stable một file
 
-Tải asset `VPS-Control-Windows-1.0.0-x64.exe` từ release `windows-v1.0.0`. Chỉ cần một EXE, không DLL/JSON kèm theo, không nhúng runtime. Windows x64 cần **.NET Desktop Runtime 10 x64**; nếu thiếu, apphost Microsoft báo thiếu framework và dẫn đến trang tải chính thức (không tự cài). B đã thử giả lập runtime thiếu bằng DOTNET_ROOT riêng, không thay runtime hệ thống. Có thể cài thủ công tại https://dotnet.microsoft.com/en-us/download/dotnet/10.0 (Desktop Runtime, Windows x64).
+Tải asset `VpsControlWidget.exe` (Windows x64, version1.0.0) từ release `windows-v1.0.0`. Chỉ cần một EXE, không DLL/JSON kèm theo, không nhúng runtime. Windows x64 cần **.NET Desktop Runtime 10 x64**; nếu thiếu, apphost Microsoft báo thiếu framework và dẫn đến trang tải chính thức (không tự cài). B đã thử giả lập runtime thiếu bằng DOTNET_ROOT riêng, không thay runtime hệ thống. Có thể cài thủ công tại https://dotnet.microsoft.com/en-us/download/dotnet/10.0 (Desktop Runtime, Windows x64).
 
 Thoát app cũ trước khi thay EXE, giữ cùng tài khoản và `%LOCALAPPDATA%\VpsControlWidget` để giữ pairing/cấu hình. Không gỡ app/xóa data. Có thể giữ tên `VpsControlWidget.exe` và đường dẫn cũ để shortcut/autorun không đổi. Không cần 3 file DLL/deps/runtimeconfig cũ sau khi đã xác nhận bản đơn chạy; không xóa file ứng dụng khác.
 

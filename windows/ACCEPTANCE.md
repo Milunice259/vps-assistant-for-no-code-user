@@ -1,5 +1,13 @@
 # Windows widget preview — kiểm chứng
 
+## Settings cùng ngôn ngữ widget — 2026-12-11
+
+- Bỏ titlebar/tab/dropdown cũ. Settings dùng chung Theme/surface/accent với widget: navigation dạng pill, theme3ô,8swatch có tên/tooltips, độ đục±, refresh5ô và toggle cho topmost/autorun/all-scope. Giữ native Button/CheckBox keyboard/focus/accessibility, không dependency mới; không thay API/DPAPI/config schema.
+- Build native0warning,15selftest groups PASS. 24 lần mở Settings trên B user thường qua control thật:23Save+1Cancel,52assertions PASS gồm các trang/theme/palette/opacity/refresh, owner không xuất hiện thick frame, Cancel giữ60s, credential nguyên byte và reopen HTTPS. Không phải52test suites hoặc chứng minh mọi DPI.
+- Review ảnh thật dark/light và behavior; phát hiện scrollbar chèn mép ở lượt đầu, chỉnh gutter/height rồi chụp lại. Ảnh final440×520 đủ controls/footer, không scrollbar/clipping; không lấy ảnh thiết kế thay thực thi.
+- ZIP119727bytes SHA256 `7240b6e2abe667a92d1b544ab78b87c870e3803db89da94498352030b05cd6dd`. B đã thay bản chạy và giữ pairing; máy Owner khác cần thay đủ4file khi app đã thoát. Vẫn preview chưa installer/Authenticode/singleEXE.
+- Không kết luận đã hết mọi lag của máy Owner; không reboot/sleep/multimonitor trong phạm vi này. Cleanup B bắt buộc trước báo xong, chỉ giữ actual app+1previous/userdata và receipt gọn ngoài B.
+
 ## Settings/theme và viền sau lưu — 2026-12-11
 
 - Bỏ WS_THICKFRAME/caption và dialog-modal opacity transition: apply style sau khi dialog đã dispose; conditional opacity/timer/theme, cache/dispose font. Native resize hit-test giữ nguyên. Không cần minimize để reset frame. Theo Windows/Sáng/Tối,8 màu có swatch; Settings3tab gọn, theme fields đồng nhất. Legacy Dark/config/pairing giữ nguyên.

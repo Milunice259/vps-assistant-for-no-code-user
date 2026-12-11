@@ -263,7 +263,7 @@ internal sealed class WidgetForm : Form
     internal WidgetForm(Store store)
     {
         this.store = store; settings = store.LoadSettings(); settings.Normalize();
-        Text = "VPS Control · Desktop"; Icon = SystemIcons.Application;
+        Text = "VPS Control · Desktop"; Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath) ?? SystemIcons.Application;
         Font = uiFont; AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi;
         ShowInTaskbar = false; // Desktop widget is owned by its tray icon, not the taskbar.
         FormBorderStyle = FormBorderStyle.None; Padding = new Padding(8);
@@ -309,7 +309,7 @@ internal sealed class WidgetForm : Form
         trayMenu.Items.Add("Ngắt kết nối", null, (_, _) => Disconnect("Đã ngắt kết nối. Thu hồi thiết bị trên panel nếu cần."));
         trayMenu.Items.Add("Thoát", null, (_, _) => Close());
         ContextMenuStrip = trayMenu;
-        tray = new NotifyIcon { Icon = SystemIcons.Application, Text = "VPS Control", ContextMenuStrip = trayMenu, Visible = true };
+        tray = new NotifyIcon { Icon = Icon, Text = "VPS Control", ContextMenuStrip = trayMenu, Visible = true };
         tray.DoubleClick += (_, _) => ShowWidget();
         pair.Click += async (_, _) => await Pair();
         disconnect.Click += (_, _) => Disconnect("Đã ngắt kết nối. Thu hồi thiết bị trên panel nếu cần.");
